@@ -1,0 +1,46 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: book-my-ticket
+  datasource:
+    url: jdbc:mysql://localhost:3306/book-my-ticket?useSSL=false&serverTimezone=Asia/Kolkata&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        '[format_sql]': true
+  # Redis auto-configuration is disabled — using in-memory store instead
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: placeholder@gmail.com
+    # IMPORTANT: To send real emails, replace 'placeholder' with your Gmail App Password.
+    # You can generate an App Password at: https://myaccount.google.com/apppasswords
+    # (Note: Standard Gmail passwords do not work with SMTP anymore)
+    password: placeholder
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+admin:
+  email: admin@gmail.com
+  password: admin
+cloudinary:
+  url: ${CLOUDINARY_URL:cloudinary://437797232682629:eGy3AaCBV6aH7gLbUe67lw2RZrg@djkyoabl5}

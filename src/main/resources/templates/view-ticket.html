@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Ticket | BookMyTicket</title>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap"
+	rel="stylesheet">
+
+<style>
+:root {
+	--bg-main: #0f172a;
+	--bg-card: #111827;
+	--border-soft: #1f2937;
+	--text-main: #e5e7eb;
+	--text-muted: #9ca3af;
+	--accent: #e74c3c;
+	--success: #22c55e;
+}
+
+body {
+	font-family: "Poppins", sans-serif;
+	background: radial-gradient(circle at top, #1e293b, var(--bg-main));
+	min-height: 100vh;
+	color: var(--text-main);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 40px 15px;
+}
+
+.ticket-container {
+	width: 100%;
+	max-width: 450px;
+}
+
+.ticket-card {
+	background: #fff;
+	color: #111;
+	border-radius: 24px;
+	overflow: hidden;
+	box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+	animation: ticketPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ticket-header {
+	background: linear-gradient(135deg, #e74c3c, #ff6b6b);
+	color: white;
+	padding: 25px;
+	text-align: center;
+}
+
+.ticket-header h2 {
+	font-weight: 900;
+	margin: 0;
+	font-size: 1.5rem;
+	letter-spacing: 1px;
+}
+
+.ticket-body {
+	padding: 30px;
+	background: white;
+	position: relative;
+}
+
+.info-item {
+	margin-bottom: 20px;
+}
+
+.info-label {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	color: #777;
+	font-weight: 700;
+	letter-spacing: 1px;
+	margin-bottom: 2px;
+}
+
+.info-value {
+	font-weight: 700;
+	font-size: 1.1rem;
+	color: #111;
+}
+
+.qr-section {
+	background: #f8fafc;
+	padding: 30px;
+	text-align: center;
+	border-top: 2px dashed #e2e8f0;
+}
+
+.qr-code {
+	width: 180px;
+	height: 180px;
+	background: white;
+	padding: 10px;
+	border-radius: 12px;
+	box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+	margin-bottom: 15px;
+}
+
+.amount-value {
+	font-size: 1.4rem;
+	font-weight: 900;
+	color: var(--success);
+}
+
+.footer-btn {
+	text-align: center;
+	margin-top: 30px;
+}
+
+.btn-home {
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid var(--border-soft);
+	color: white;
+	padding: 12px 30px;
+	border-radius: 12px;
+	text-decoration: none;
+	font-weight: 600;
+	transition: all 0.3s;
+}
+
+.btn-home:hover {
+	background: white;
+	color: var(--bg-main);
+}
+
+@keyframes ticketPop {
+	0% { transform: scale(0.8) translateY(50px); opacity: 0; }
+	100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Universal Design & Animation Suite */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+body {
+    animation: fadeIn 0.8s ease-out forwards;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+.card, .table-wrapper, .login-box, .otp-box, .reset-box, .booking-card, .theater-card, .screen-card, .movie-card, .form-container, .modal-content, .list-group-item {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.card:hover, .booking-card:hover, .theater-card:hover, .movie-card:hover, .list-group-item:hover {
+    transform: translateY(-8px) scale(1.01) !important;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7) !important;
+    border-color: rgba(100, 150, 255, 0.4) !important;
+}
+
+.btn {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3) !important;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* NAVBAR TOGGLER (HAMBURGER) FIX */
+.navbar-toggler {
+    border-color: rgba(255,255,255,0.1) !important;
+}
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* GLOBAL RESPONSIVENESS */
+.table-wrapper {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    .container { padding-left: 15px !important; padding-right: 15px !important; }
+    .card, .table-wrapper, .login-box, .otp-box, .reset-box { padding: 20px !important; }
+    h1, h2 { font-size: 1.75rem !important; }
+    .img-container { height: 280px !important; } /* Fix for card image zoom */
+}
+
+@media (max-width: 480px) {
+    h1, h2 { font-size: 1.5rem !important; }
+    .img-container { height: 240px !important; }
+    .movie-card { margin-bottom: 20px; }
+}
+
+/* Universal High-Contrast UI Visibility Rules */
+/* Force dark backgrounds on containers to ensure white text is visible */
+.table, .table-wrapper, .card, .booking-card, .theater-card, .movie-card, .list-group-item, .modal-content {
+    background-color: #0f172a !important;
+}
+
+.table tr, .table td, .table th {
+    background-color: transparent !important;
+    color: #ffffff !important;
+}
+
+label, h1, h2, h3, h4, h5, h6, p, span, strong, em, b, i, .info-value, .info-label, .theater-name, .screen-label, .screen-name, .screen-type, .movie-title, .section-title, .card-header h4 {
+    color: #ffffff !important;
+}
+.text-muted { color: #d1d5db !important; }
+.text-success { color: #4ade80 !important; }
+.text-danger { color: #f87171 !important; }
+.text-warning { color: #fbbf24 !important; }
+.form-control, .form-select, .form-file, input, select, textarea {
+    color: #ffffff !important;
+    background-color: #020617 !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+input:-webkit-autofill, input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff !important;
+    -webkit-box-shadow: 0 0 0px 1000px #020617 inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+option {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+}
+.form-control::placeholder, input::placeholder {
+    color: #9ca3af !important;
+    -webkit-text-fill-color: #9ca3af !important;
+}
+
+/* Fix ticket card text visibility on white background */
+.ticket-card label, .ticket-card h1, .ticket-card h2, .ticket-card h3, .ticket-card h4, .ticket-card h5, .ticket-card h6, .ticket-card p, .ticket-card span, .ticket-card strong, .ticket-card em, .ticket-card b, .ticket-card i, .ticket-card .info-value, .ticket-card .info-label {
+    color: #111 !important;
+}
+.ticket-card .info-label {
+    color: #777 !important;
+}
+.ticket-card .amount-value, .ticket-card .amount-value span {
+    color: var(--success) !important;
+}
+.ticket-header h2 {
+    color: #ffffff !important;
+}
+</style>
+</head>
+
+<body>
+
+	<div class="ticket-container">
+		<div class="ticket-card">
+			<div class="ticket-header">
+				<h2>🎬 BOOKMYTICKET</h2>
+			</div>
+
+			<div class="ticket-body">
+				<div class="row">
+					<div class="col-12 info-item">
+						<div class="info-label">Movie</div>
+						<div class="info-value" th:text="${ticket.movieName}"></div>
+					</div>
+					
+					<div class="col-6 info-item">
+						<div class="info-label">Date</div>
+						<div class="info-value" th:text="${ticket.showDate}"></div>
+					</div>
+					<div class="col-6 info-item">
+						<div class="info-label">Time</div>
+						<div class="info-value" th:text="${ticket.showTiming}"></div>
+					</div>
+					
+					<div class="col-12 info-item">
+						<div class="info-label">Theater & Screen</div>
+						<div class="info-value" th:text="${ticket.theaterName} + ' - ' + ${ticket.screenName}"></div>
+					</div>
+
+					<div class="col-12 info-item">
+						<div class="info-label">Seats</div>
+						<div class="info-value">
+							<span th:each="seat, iter : ${ticket.seatNumber}" 
+								  th:text="${seat} + ${!iter.last ? ', ' : ''}"></span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="qr-section">
+				<img th:src="${ticket.qrUrl}" alt="QR Code" class="qr-code">
+				<div>
+					<div class="info-label">Total Amount Paid</div>
+					<div class="amount-value">₹<span th:text="${ticket.totalAmount}"></span></div>
+				</div>
+				<div class="mt-3 text-muted small">
+					Order ID: <span th:text="${ticket.orderId}"></span>
+				</div>
+			</div>
+		</div>
+
+		<div class="footer-btn">
+			<a href="/" class="btn-home">Return to Home</a>
+		</div>
+	</div>
+
+	<!-- FLOATING BACK BUTTON -->
+	<a href="javascript:history.back()" style="position:fixed; bottom:25px; left:25px; z-index:1000; background:rgba(15,23,42,0.9); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.2); color:#e5e7eb; padding:10px 18px; border-radius:50px; display:flex; align-items:center; gap:8px; font-weight:600; font-size:0.9rem; text-decoration:none; box-shadow:0 10px 25px rgba(0,0,0,0.5); transition:all 0.3s ease;" onmouseover="this.style.background='linear-gradient(135deg, #6496ff, #ff4081)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(15,23,42,0.9)'; this.style.color='#e5e7eb';">
+		<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/></svg>
+		<span>Back</span>
+	</a>
+</body>
+</html>
+
+
+

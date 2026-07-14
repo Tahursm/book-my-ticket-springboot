@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Add Seats - BookMyTicket Admin</title>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
+	rel="stylesheet">
+
+<style>
+:root {
+	--bg-main: #0f172a;
+	--bg-card: #111827;
+	--border-soft: #1f2937;
+	--text-main: #e5e7eb;
+	--text-muted: #9ca3af;
+	--accent: #e74c3c;
+	--accent-2: #22c55e;
+	--danger: #ef4444;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: "Poppins", sans-serif;
+	background: radial-gradient(circle at top, #1e293b, var(--bg-main));
+	min-height: 100vh;
+	color: var(--text-main);
+	padding: 30px;
+}
+
+/* Container */
+.container {
+	max-width: 900px;
+}
+
+/* Card */
+.card {
+	background: linear-gradient(180deg, #111827, #0b1220);
+	border-radius: 18px;
+	border: 1px solid var(--border-soft);
+	box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Header */
+.card-header {
+	background: transparent;
+	border-bottom: 1px solid var(--border-soft);
+	padding: 20px 25px;
+}
+
+.card-header h4 {
+	font-weight: 800;
+	font-size: 1.4rem;
+	letter-spacing: 0.4px;
+	color: white;
+}
+
+/* Body */
+.card-body {
+	padding: 25px;
+}
+
+/* Alerts */
+.alert {
+	border-radius: 10px;
+	font-weight: 600;
+}
+
+.alert-success {
+	background: rgba(34, 197, 94, 0.15);
+	color: #4ade80;
+	border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.alert-danger {
+	background: rgba(239, 68, 68, 0.15);
+	color: #f87171;
+	border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+/* Seat Row Block */
+.row-block {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin-bottom: 14px;
+	padding: 12px;
+	border-radius: 12px;
+	background: #020617;
+	border: 1px solid var(--border-soft);
+	animation: fadeIn 0.35s ease;
+}
+
+.row-block input, .row-block select {
+	background: #020617;
+	border: 1px solid var(--border-soft);
+	color: white;
+	border-radius: 10px;
+	font-size: 0.9rem;
+	padding: 10px 12px;
+}
+
+.row-block input::placeholder {
+	color: var(--text-muted);
+}
+
+.row-block input:focus, .row-block select:focus {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.25);
+	outline: none;
+}
+
+/* Buttons */
+.btn-add-row {
+	margin-top: 15px;
+	background: transparent;
+	border: 1px dashed var(--accent);
+	color: var(--accent);
+	font-weight: 600;
+	border-radius: 10px;
+	padding: 10px 16px;
+	transition: all 0.25s ease;
+}
+
+.btn-add-row:hover {
+	background: rgba(231, 76, 60, 0.1);
+}
+
+.btn-remove {
+	background: rgba(239, 68, 68, 0.15);
+	border: 1px solid rgba(239, 68, 68, 0.4);
+	color: #f87171;
+	border-radius: 10px;
+	padding: 8px 12px;
+	font-weight: 700;
+}
+
+.btn-remove:hover {
+	background: rgba(239, 68, 68, 0.3);
+}
+
+/* Footer Buttons */
+.footer-actions {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 25px;
+	gap: 15px;
+}
+
+.btn-cancel {
+	background: transparent;
+	border: 1px solid var(--border-soft);
+	color: var(--text-muted);
+	border-radius: 10px;
+	padding: 10px 18px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: all 0.25s ease;
+}
+
+.btn-cancel:hover {
+	color: white;
+	border-color: var(--text-main);
+}
+
+.btn-save {
+	background: linear-gradient(135deg, #22c55e, #16a34a);
+	border: none;
+	color: white;
+	border-radius: 10px;
+	padding: 10px 22px;
+	font-weight: 600;
+	transition: all 0.25s ease;
+}
+
+.btn-save:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 30px rgba(34, 197, 94, 0.45);
+}
+
+@keyframes fadeIn {from { opacity:0;
+	transform: translateY(10px);
+}
+
+to {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+}
+@media ( max-width : 768px) {
+	.row-block {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
+
+/* Universal Design & Animation Suite */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+body {
+    animation: fadeIn 0.8s ease-out forwards;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+.card, .table-wrapper, .login-box, .otp-box, .reset-box, .booking-card, .theater-card, .screen-card, .movie-card, .form-container, .modal-content, .list-group-item {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.card:hover, .booking-card:hover, .theater-card:hover, .movie-card:hover, .list-group-item:hover {
+    transform: translateY(-8px) scale(1.01) !important;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7) !important;
+    border-color: rgba(100, 150, 255, 0.4) !important;
+}
+
+.btn {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3) !important;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* NAVBAR TOGGLER (HAMBURGER) FIX */
+.navbar-toggler {
+    border-color: rgba(255,255,255,0.1) !important;
+}
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* GLOBAL RESPONSIVENESS */
+.table-wrapper {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    .container { padding-left: 15px !important; padding-right: 15px !important; }
+    .card, .table-wrapper, .login-box, .otp-box, .reset-box { padding: 20px !important; }
+    h1, h2 { font-size: 1.75rem !important; }
+    .img-container { height: 280px !important; } /* Fix for card image zoom */
+}
+
+@media (max-width: 480px) {
+    h1, h2 { font-size: 1.5rem !important; }
+    .img-container { height: 240px !important; }
+    .movie-card { margin-bottom: 20px; }
+}
+
+/* Universal High-Contrast UI Visibility Rules */
+/* Force dark backgrounds on containers to ensure white text is visible */
+.table, .table-wrapper, .card, .booking-card, .theater-card, .movie-card, .list-group-item, .modal-content {
+    background-color: #0f172a !important;
+}
+
+.table tr, .table td, .table th {
+    background-color: transparent !important;
+    color: #ffffff !important;
+}
+
+label, h1, h2, h3, h4, h5, h6, p, span, strong, em, b, i, .info-value, .info-label, .theater-name, .screen-label, .screen-name, .screen-type, .movie-title, .section-title, .card-header h4 {
+    color: #ffffff !important;
+}
+.text-muted { color: #d1d5db !important; }
+.text-success { color: #4ade80 !important; }
+.text-danger { color: #f87171 !important; }
+.text-warning { color: #fbbf24 !important; }
+.form-control, .form-select, .form-file, input, select, textarea {
+    color: #ffffff !important;
+    background-color: #020617 !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+input:-webkit-autofill, input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff !important;
+    -webkit-box-shadow: 0 0 0px 1000px #020617 inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+option {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+}
+.form-control::placeholder, input::placeholder {
+    color: #9ca3af !important;
+    -webkit-text-fill-color: #9ca3af !important;
+}</style>
+</head>
+
+<body>
+
+	<div class="container">
+
+		<div class="card">
+
+			<div class="card-header">
+				<h4>🎟️ Add Seat Layout</h4>
+			</div>
+
+			<div class="card-body">
+
+				<!-- Flash Messages -->
+				<div th:if="${success}" class="alert alert-success"
+					th:text="${success}"></div>
+				<div th:if="${fail}" class="alert alert-danger" th:text="${fail}"></div>
+
+				<form th:action="@{/add-seats/{id}(id=${id})}"
+					th:object="${seatLayoutForm}" method="post">
+
+					<div id="rowsContainer"></div>
+
+					<button type="button" class="btn btn-add-row" onclick="addRow()">
+						➕ Add Seat Row</button>
+
+					<div class="footer-actions">
+						<a th:href="'/manage-seats/'+${id}" class="btn-cancel">Cancel</a>
+						<button type="submit" class="btn-save">Save Seat Layout</button>
+					</div>
+
+				</form>
+
+			</div>
+		</div>
+	</div>
+
+	<script>
+	let rowIndex = 0;
+
+	function addRow() {
+		const container = document.getElementById("rowsContainer");
+
+		container.insertAdjacentHTML("beforeend", `
+			<div class="row-block">
+				<input type="text"
+					   name="rows[${rowIndex}].rowName"
+					   placeholder="Row Name (A, B, VIP)"
+					   required>
+
+				<input type="number"
+					   name="rows[${rowIndex}].totalSeats"
+					   placeholder="Total Seats"
+					   min="1"
+					   required>
+
+				<select name="rows[${rowIndex}].category" required>
+					<option value="">Category</option>
+					<option value="STANDARD">Standard</option>
+					<option value="PREMIUM">Premium</option>
+					<option value="VIP">VIP</option>
+				</select>
+
+				<button type="button" class="btn-remove" onclick="removeRow(this)">✕</button>
+			</div>
+		`);
+
+		rowIndex++;
+	}
+
+	function removeRow(btn) {
+		btn.parentElement.remove();
+	}
+</script>
+
+	<!-- FLOATING BACK BUTTON -->
+	<a href="javascript:history.back()" style="position:fixed; bottom:25px; left:25px; z-index:1000; background:rgba(15,23,42,0.9); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.2); color:#e5e7eb; padding:10px 18px; border-radius:50px; display:flex; align-items:center; gap:8px; font-weight:600; font-size:0.9rem; text-decoration:none; box-shadow:0 10px 25px rgba(0,0,0,0.5); transition:all 0.3s ease;" onmouseover="this.style.background='linear-gradient(135deg, #6496ff, #ff4081)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(15,23,42,0.9)'; this.style.color='#e5e7eb';">
+		<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/></svg>
+		<span>Back</span>
+	</a>
+</body>
+</html>
+
+
+

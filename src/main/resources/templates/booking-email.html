@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Booking Confirmation</title>
+<style>
+	body, table, td, div, p {
+		margin: 0;
+		padding: 0;
+		font-family: 'Poppins', Arial, sans-serif;
+	}
+
+	body {
+		background: linear-gradient(135deg, #f0f4f8 0%, #e8f0f7 50%, #f0f4f8 100%);
+		padding: 20px;
+	}
+
+	.email-card {
+		max-width: 520px;
+		margin: 20px auto;
+		background: #ffffff;
+		border-radius: 15px;
+		border: 1.5px solid rgba(100, 150, 255, 0.2);
+		padding: 40px;
+		box-shadow: 0 12px 40px rgba(100, 150, 255, 0.15);
+	}
+
+	.title {
+		font-size: 22px;
+		font-weight: 700;
+		color: #1a2332;
+		text-align: center;
+		margin-bottom: 20px;
+	}
+
+	.banner {
+		background: linear-gradient(135deg, #6496ff 0%, #ff4081 100%);
+		color: white;
+		padding: 15px;
+		border-radius: 10px;
+		text-align: center;
+		font-weight: 600;
+		font-size: 18px;
+		margin-bottom: 25px;
+	}
+
+	.text {
+		font-size: 15px;
+		color: #5a6b7d;
+		line-height: 1.6;
+		margin-bottom: 15px;
+	}
+
+	.text strong {
+		color: #1a2332;
+		font-weight: 600;
+	}
+
+	.details-table {
+		width: 100%;
+		margin: 20px 0;
+		border-collapse: collapse;
+	}
+
+	.details-table td {
+		padding: 10px 15px;
+		border-bottom: 1px solid #f0f4f8;
+		font-size: 14px;
+	}
+
+	.details-table td.label {
+		font-weight: 600;
+		color: #5a6b7d;
+		width: 40%;
+	}
+
+	.details-table td.val {
+		font-weight: 700;
+		color: #1a2332;
+	}
+
+	.footer {
+		margin-top: 30px;
+		padding-top: 20px;
+		border-top: 1px solid rgba(100, 150, 255, 0.15);
+		font-size: 12px;
+		color: #5a6b7d;
+		text-align: center;
+	}
+</style>
+</head>
+
+<body>
+
+	<div class="email-card">
+
+		<div class="title">🎬 Ticket Confirmed!</div>
+
+		<div class="banner">Enjoy the Movie Experience</div>
+
+		<p class="text">
+			Dear <strong th:text="${name}"></strong>, <br><br>
+			Your movie tickets have been successfully booked. Below are your booking details:
+		</p>
+
+		<table class="details-table">
+			<tr>
+				<td class="label">Movie</td>
+				<td class="val" th:text="${movieName}"></td>
+			</tr>
+			<tr>
+				<td class="label">Selected Seats</td>
+				<td class="val" th:text="${seats}"></td>
+			</tr>
+			<tr>
+				<td class="label">Total Paid</td>
+				<td class="val">₹<span th:text="${amount}"></span></td>
+			</tr>
+		</table>
+
+		<p class="text" style="text-align: center; font-size: 13px;">
+			📱 You can view and download your QR Ticket directly from the <strong>My Bookings</strong> section in the app.
+		</p>
+
+		<div class="footer">
+			<p>© 2026 BookMyTicket — Premium Booking Portal</p>
+			<p>Thank you for booking with us!</p>
+		</div>
+
+	</div>
+
+</body>
+</html>
